@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brown Forest Cafe | 棕櫚森林咖啡</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 核心變數與基礎設定 --- */
+        :root {
+            --primary-dark: #3E2723;      /* 深咖啡色 */
+            --primary-light: #FDFBF7;     /* 米白色 */
+            --accent-green: #2E4F43;      /* 森林墨綠色 */
+            --accent-gold: #C5A880;       /* 質感金沙色 */
+            --text-dark: #2C2523;
+            --text-light: #756865;
+            --font-serif: 'Noto Serif TC', serif;
+            --font-sans: 'Noto Sans TC', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-green);
+            margin: 15px auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+        }
+
+        /* --- 按鈕樣式 --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* --- 固定導覽列 --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(253, 251, 247, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--primary-dark);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        /* --- 首頁 Hero Banner & 輪播 --- */
+        #home {
+            height: 100vh;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* 遮罩 */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            font-family: var(--font-serif);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: var(--accent-green);
+            border: 2px solid var(--accent-green);
+        }
+        .hero-buttons .btn-secondary {
+            color: white;
+            border: 2px solid white;
+        }
+        .hero-buttons .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-dark);
+        }
+
+        /* 本週活動區塊 */
+        .promo-banner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(62, 39, 35, 0.95);
+            color: var(--primary-light);
+            padding: 15px 0;
+            z-index: 10;
+            text-align: center;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+        .promo-banner span {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 2px 8px;
+            font-weight: bold;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+
+        /* --- 品牌故事 About --- */
+        .about-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .about-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .about-gallery img {
+            border-radius: 8px;
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .about-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 團隊介紹 */
+        .team-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            text-align: center;
+            color: var(--primary-dark);
+            margin: 60px 0 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .team-img {
+            height: 320px;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 25px;
+        }
+
+        .team-info h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .team-info role {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .team-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- 菜單與活動 Menu --- */
+        #menu {
+            background-color: #F4EFEA;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .menu-item {
+            display: flex;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .menu-item-img {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .menu-item-name {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .menu-item-price {
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* 店內活動區 */
+        .events-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, var(--primary-dark), #23120f);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .event-card-green {
+            background: linear-gradient(135deg, var(--accent-green), #1a3028);
+        }
+
+        .event-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .event-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .event-tag {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #E64A19;
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* --- FAQ 與 AI 小幫手 --- */
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            overflow: hidden;
+            border: 1px solid rgba(62, 39, 35, 0.05);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+        }
+
+        .faq-question h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            color: var(--accent-green);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #FAF8F5;
+        }
+
+        .faq-answer p {
+            padding: 20px 25px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(62, 39, 35, 0.03);
+        }
+
+        /* 展開狀態物 */
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* 足夠容納內容即可 */
+        }
+
+        /* AI 聊天懸浮按鈕 */
+        .ai-chat-trigger {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .ai-chat-trigger:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-dark);
+        }
+
+        /* AI 聊天視窗 */
+        .ai-chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .ai-chat-window.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ai-chat-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-header h3 {
+            font-size: 1rem;
+            font-family: var(--font-serif);
+        }
+
+        .ai-chat-header i {
+            cursor: pointer;
+        }
+
+        .ai-chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #FDFBF7;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-msg {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .chat-msg.bot {
+            background-color: #EEEAE4;
+            color: var(--text-dark);
+            align-self: flex-start;
+        }
+
+        .chat-msg.user {
+            background-color: var(--accent-green);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .ai-chat-input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #EEE;
+            background: white;
+        }
+
+        .ai-chat-input-area input {
+            flex-grow: 1;
+            border: 1px solid #DDD;
+            padding: 8px 12px;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .ai-chat-input-area button {
+            background: none;
+            border: none;
+            color: var(--accent-green);
+            padding: 0 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* --- 聯絡與訂位 Contact --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .info-item i {
+            font-size: 1.3rem;
+            color: var(--accent-green);
+            margin-top: 5px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .line-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #06C755;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            width: fit-content;
+            margin-top: 10px;
+        }
+        .line-btn:hover {
+            background-color: #05b34c;
+            transform: translateY(-2px);
+        }
+
+        /* 地圖貨櫃 */
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* 訂位表單 */
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .booking-form h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E2DCD5;
+            background-color: #FCFAF7;
+            border-radius: 6px;
+            outline: none;
+            font-family: var(--font-sans);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-green);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(46, 79, 67, 0.1);
+        }
+
+        /* --- 頁尾 Footer --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: #D7CCC8;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: white;
+        }
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.05);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8D6E63;
+        }
+
+        /* --- 簡單淡入動畫基本配置 --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- 響應式斷點設計 (Media Queries) --- */
+        @media (max-width: 992px) {
+            .about-story, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-light);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                gap: 40px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .team-grid, .events-box {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            .ai-chat-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-tree"></i> Brown Forest Cafe
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#about">品牌故事</a></li>
+                <li><a href="#menu">美味菜單</a></li>
+                <li><a href="#faq">常見問題</a></li>
+                <li><a href="#contact">聯絡訂位</a></li>
+            </ul>
+            <div class="hamburger" id="hamburgerBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="slider-container">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1920&q=80');"></div>
+            
+            <div class="hero-content">
+                <h1>Brown Forest Cafe</h1>
+                <p>每一杯咖啡，都是一段停下來的時光</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">立即訂位</a>
+                    <a href="#menu" class="btn btn-secondary">線上點餐</a>
+                </div>
+            </div>
+        </div>
+        <div class="promo-banner">
+            <p><span>本週活動</span> 探索雨林微批次：凡點單品手沖咖啡，即享精選主廚手工甜點 8 折優惠！</p>
+        </div>
+    </section>
+
+    <section id="about" class="container fade-in">
+        <h2 class="section-title">品牌故事</h2>
+        <p class="section-subtitle">Origin & Concept</p>
+        
+        <div class="about-story">
+            <div class="about-text">
+                <h3>隱身於城市喧囂中的綠意暖流</h3>
+                <p>Brown Forest Cafe 創立於 2022 年秋季。初衷是想在水泥叢林中，為疲憊的都市旅人打造一座能大口呼吸、沉澱心靈的「棕櫚森林」。</p>
+                <p>我們深信，一杯完美的咖啡不僅在於精準的萃取數據，更在於它所承載的溫度與空間。店內桌椅皆由永續再生木材手工打造，伴隨隨處可見的盎然綠植與溫潤的微光，讓您踏進店門的瞬間，便能與大自然的脈搏一同慢下來。</p>
+            </div>
+            <div class="about-gallery">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="店內環境1">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="店內環境2">
+                <img src="https://images.unsplash.com/photo-1581622558663-b2e33377dfb2?auto=format&fit=crop&w=600&q=80" alt="店內環境3" style="grid-column: span 2;">
+            </div>
+        </div>
+
+        <h3 class="team-title">專業團隊</h3>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="創辦人 Ethan">
+                </div>
+                <div class="team-info">
+                    <h4>Ethan Lin</h4>
+                    <role>Founder & Roaster</role>
+                    <p>尋豆師出身，對生豆產地有著近乎偏執的堅持。親自走訪世界各莊園，只為將原始森林的純淨風味帶回台灣。</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="主理咖啡師 Ryan">
+                </div>
+                <div class="team-info">
+                    <h4>Ryan Chang</h4>
+                    <role>Head Barista</role>
+                    <p>擁有 SCA 全科國際認證，精通各種萃取手法。擅長透過水溫與流速的微調，發掘咖啡最溫潤甘甜的本質。</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80" alt="甜點師 Chloe">
+                </div>
+                <div class="team-info">
+                    <h4>Chloe Wang</h4>
+                    <role>Pastry Chef</role>
+                    <p>秉持減糖與天然素材原則，每日現做手工甜點。完美掌握甜品與微苦咖啡之間的風味平衡交響曲。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="container fade-in">
+            <h2 class="section-title">精選菜單</h2>
+            <p class="section-subtitle">Menu & Special Offers</p>
+            
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80" alt="美式咖啡">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">美式咖啡</span>
+                            <span class="menu-item-price">NT$90</span>
+                        </div>
+                        <p class="menu-item-desc">選用中深烘焙經典配方豆，帶有黑巧克力與堅果的醇厚沉穩香氣。</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fc9f?auto=format&fit=crop&w=300&q=80" alt="拿鐵咖啡">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">拿鐵咖啡</span>
+                            <span class="menu-item-price">NT$120</span>
+                        </div>
+                        <p class="menu-item-desc">濃郁義式濃縮完美結合絲滑在地小農鮮乳，口感細緻綿密。</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=300&q=80" alt="焦糖瑪奇朵">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">焦糖瑪奇朵</span>
+                            <span class="menu-item-price">NT$140</span>
+                        </div>
+                        <p class="menu-item-desc">香甜香草糖漿與香醇鮮奶，澆淋濃縮咖啡與手作炙燒焦糖醬。</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=300&q=80" alt="抹茶拿鐵">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">抹茶拿鐵</span>
+                            <span class="menu-item-price">NT$130</span>
+                        </div>
+                        <p class="menu-item-desc">日本宇治頂級丸久小山園抹茶粉，茶香雋永不苦澀，回甘無窮。</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80" alt="巴斯克乳酪蛋糕">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">巴斯克乳酪蛋糕</span>
+                            <span class="menu-item-price">NT$160</span>
+                        </div>
+                        <p class="menu-item-desc">外表焦黑帶焦糖香，內餡半熟濕潤，散發醇厚優雅的乳酪香氣。</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-img">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80" alt="提拉米蘇">
+                    </div>
+                    <div class="menu-item-info">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">提拉米蘇</span>
+                            <span class="menu-item-price">NT$180</span>
+                        </div>
+                        <p class="menu-item-desc">傳統義式作法。浸透蘭姆酒與濃縮咖啡的手指餅乾，搭配馬斯卡彭。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="events-box">
+                <div class="event-card">
+                    <div class="event-tag">HOT</div>
+                    <h3>午後微光特惠</h3>
+                    <p>每週一至週五 14:00 - 17:00，凡點購任意咖啡品項，即享有「第二杯半價」超值優惠（限同品項）。</p>
+                    <a href="#contact" class="btn btn-secondary" style="border-color: var(--accent-gold); color: var(--accent-gold);">了解詳情</a>
+                </div>
+                <div class="event-card event-card-green">
+                    <h3>棕櫚森林會員集點</h3>
+                    <p>加入官方 LINE 好友，每消費滿 NT$100 即可累積 1 點。集滿 10 點即可免費兌換大杯拿鐵或經典甜點乙份！</p>
+                    <a href="https://line.me" target="_blank" class="btn btn-primary" style="background-color: var(--accent-gold); color: var(--primary-dark);">立即加入</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container fade-in">
+        <h2 class="section-title">常見問題</h2>
+        <p class="section-subtitle">Frequently Asked Questions</p>
+        
+        <div class="faq-wrapper">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Q1 營業時間是什麽時候？</h4>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>我們每日的營業時間為早上 09:00 至晚上 21:00（最後點餐時間為 20:30）。若有因包場或特殊節日調整營業時間，將會提前公告於官方網站與社群平台。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Q2 可以提前訂位嗎？</h4>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>可以的！我們提供平日全天候及假日部分時段的訂位服務。您可以直接使用本站最下方的「線上訂位表單」進行預約，或撥打門市電話，我們將會為您保留座位。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Q3 店內有提供 WiFi 及插座嗎？</h4>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>有的，全店皆提供免費高速無限 WiFi 服務。部分靠牆與綠植環繞的座位亦有免費提供插座，非常歡迎您前來閱讀、工作或遠距辦公。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Q4 可以攜帶寵物進店嗎？</h4>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Brown Forest Cafe 是一家寵物友善咖啡廳！歡迎攜帶毛孩一同前來。為維護其他顧客的用餐體驗，攜帶寵物入店請置於寵物籃、推車或繫上牽繩，並避免毛孩隨意吠叫或奔跑。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Q5 有提供外帶或線上點餐外送嗎？</h4>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>所有飲品與部分甜點皆提供外帶服務，外帶更可享有現折 NT$20 的響應環保優惠。此外，我們也有配合 Uber Eats 外送平台，讓您在家也能享用森林系美味。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ai-chat-trigger" id="aiTrigger">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+    
+    <div class="ai-chat-window" id="aiWindow">
+        <div class="ai-chat-header">
+            <h3>森林系 AI 小幫手</h3>
+            <i class="fa-solid fa-xmark" id="aiClose"></i>
+        </div>
+        <div class="ai-chat-messages" id="chatMessages">
+            <div class="chat-msg bot">您好！我是 Brown Forest Cafe 的智能助理。想了解營業時間、訂位還是推薦菜單呢？可以隨時問我唷！</div>
+        </div>
+        <div class="ai-chat-input-area">
+            <input type="text" id="chatInput" placeholder="請輸入您的問題...">
+            <button id="chatSend"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="container fade-in">
+            <h2 class="section-title">聯絡與訂位</h2>
+            <p class="section-subtitle">Contact & Reservation</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>門市地址</h4>
+                            <p>台中市西屯區文華路 100 號 (逢甲大學旁)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>服務專線</h4>
+                            <p>(04) 2451-7250</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>電子郵件</h4>
+                            <p>contact@brownforestcafe.com</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://line.me" target="_blank" class="line-btn">
+                        <i class="fa-fab fa-line"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968771.png" style="width:20px; filter:invert(1)"></i> 加入官方 LINE 好友
+                    </a>
+
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d3640.119102450379!2d120.6465063!3d24.179064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34691624cb0b7e41%3A0xfa9586b51bf414eb!2z6YCi55Sy5aSn6Ziy!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="booking-form">
+                    <h3>預約暖心時光</h3>
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" required placeholder="請輸入您的姓名">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">電話</label>
+                                <input type="tel" id="phone" required placeholder="手機號碼">
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">人數</label>
+                                <select id="guests">
+                                    <option value="1">1 位</option>
+                                    <option value="2" selected>2 位</option>
+                                    <option value="3">3 位</option>
+                                    <option value="4">4 位</option>
+                                    <option value="5">5 位以上 (將有專人電話確認)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">預約日期</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">預約時段</label>
+                                <select id="time">
+                                    <option value="09:00">09:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00 (下午茶時段)</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="19:00">19:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">備註說明（選填）</label>
+                            <textarea id="notes" rows="3" placeholder="例如：需準備兒童椅、對特定食材過敏等..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 6px;">送出訂位預約</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                Brown Forest <span>Cafe</span>
+            </div>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://line.me" target="_blank"><i class="fa-solid fa-comment-sms"></i></a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Brown Forest Cafe. All Rights Reserved. Designed for Cozy Moments.
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. 手機版漢堡選單控制 ---
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // 切換漢堡與關閉圖標
+            const icon = hamburgerBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // 點擊導覽連結後自動關閉選單 (手機版優化)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburgerBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+
+        // --- 2. 首頁 Hero Banner 自動圖片輪播控制 ---
+        const slides = document.querySelectorAll('.slide');
+        let currentSlideIndex = 0;
+        const slideInterval = 5000; // 5秒換一張圖
+
+        function nextSlide() {
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            slides[currentSlideIndex].classList.add('active');
+        }
+        setInterval(nextSlide, slideInterval);
+
+
+        // --- 3. FAQ 展開與收合控制 ---
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                
+                // 如果需要「同時間只能展開一題」，可取消下方註解：
+                /*
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    if(i !== item) i.classList.remove('active');
+                });
+                */
+                
+                item.classList.toggle('active');
+            });
+        });
+
+
+        // --- 4. AI 小幫手動態對話邏輯 ---
+        const aiTrigger = document.getElementById('aiTrigger');
+        const aiWindow = document.getElementById('aiWindow');
+        const aiClose = document.getElementById('aiClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // 開關視窗
+        aiTrigger.addEventListener('click', () => aiWindow.classList.add('open'));
+        aiClose.addEventListener('click', () => aiWindow.classList.remove('open'));
+
+        // 發送訊息功能
+        function handleSendMessage() {
+            const text = chatInput.value.trim();
+            if(!text) return;
+
+            // 使用者訊息上牆
+            appendMessage(text, 'user');
+            chatInput.value = '';
+
+            // 模擬 AI 智慧回覆機制
+            setTimeout(() => {
+                let reply = "謝謝您的訊息！有關這方面的詳細資訊，也可以直接致電門市 (04) 2451-7250 將有專人為您服務喔！";
+                
+                if (text.includes('營業') || text.includes('時間') || text.includes('開到幾點')) {
+                    reply = "我們每天營業時間為 09:00 - 21:00（最後點餐 20:30）。期待您的光臨！";
+                } else if (text.includes('訂位') || text.includes('預約') || text.includes('位置')) {
+                    reply = "您可以直接使用網頁下方的「線上訂位表單」快速登記預約，或點擊 LINE 按紐加入好友預約喔！";
+                } else if (text.includes('推薦') || text.includes('招牌') || text.includes('好吃') || text.includes('喝什麼')) {
+                    reply = "特別推薦我們的「拿鐵咖啡」搭配 Chloe 主廚每日現做的「巴斯克乳酪蛋糕」，這是店內最受歡迎的完美文青組合唷！";
+                } else if (text.includes('網路') || text.includes('wifi') || text.includes('插座')) {
+                    reply = "店內提供全島覆蓋的高速免費 WiFi，且多處靠牆座位皆備有插座，非常適合攜帶電腦來辦公或放鬆喔！";
+                } else if (text.includes('寵物') || text.includes('貓') || text.includes('狗')) {
+                    reply = "我們是寵物友善空間！歡迎帶毛孩來，只要備妥牽繩、寵物籃或推車，妥善保管不影響他人用餐即可。";
+                }
+                
+                appendMessage(reply, 'bot');
+            }, 800);
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-msg ${sender}`;
+            msgDiv.innerText = text;
+            chatMessages.appendChild(msgDiv);
+            // 自動捲動到最下方
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatSend.addEventListener('click', handleSendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') handleSendMessage();
+        });
+
+
+        // --- 5. 滾動視差/淡入動畫 (Intersection Observer API) ---
+        const observerOptions = {
+            root: null,
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target); // 一次性動畫
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+
+        // --- 6. 訂位表單送出模擬 ---
+        document.getElementById('reservationForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            
+            alert(`感謝您的預約，${name} 先生/小姐！\n我們已收到您於 ${date} ${time} (${guests}位) 的訂位申請，確認後將由系統發送簡訊通知您。期待您的光臨！`);
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
